@@ -172,6 +172,11 @@ $hours    = trim((string) $params->get('hours', ''));
                 <a class="btn pt-btn pt-btn--ghost" href="<?php echo $pt_href($params->get('loginUrl', 'https://support.pamperins.com/portal')); ?>">
                     <?php echo $e($params->get('loginLabel', 'Customer Login')); ?>
                 </a>
+                <?php if ($params->get('signupShow', 1) && $app->getIdentity()->guest) : ?>
+                    <a class="btn pt-btn pt-btn--ghost pt-btn--signup" href="<?php echo $pt_href($params->get('signupUrl', 'index.php?option=com_users&view=registration')); ?>">
+                        <?php echo $e($params->get('signupLabel', 'Create Account')); ?>
+                    </a>
+                <?php endif; ?>
             </div>
         </div>
     </header>
