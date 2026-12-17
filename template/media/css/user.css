@@ -277,6 +277,35 @@ body.pamperins {
   .pt-header .metismenu .mm-collapse a:hover { background: var(--pt-blue-soft); color: var(--pt-navy); }
 }
 
+/* Phones, tablets and small laptops: "Create Account" sits under the two main buttons as a smaller full-width link
+   (three full buttons plus the menu only fit on one line from 1280px) */
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  .pt-header__actions { display: grid; grid-template-columns: auto auto; row-gap: .15rem; }
+}
+
+/* Laptops and wider: the menu items lose Cassiopeia's own side padding (the gap between them stays),
+   so the logo, the menu and the header buttons fit on one line */
+@media (min-width: 992px) {
+  .pamperins .pt-header .metismenu.mod-menu > li { padding-left: 0; padding-right: 0; }
+}
+@media (min-width: 1280px) {
+  .pt-header .mod-menu { gap: 2rem; }
+}
+@media (min-width: 992px) and (max-width: 1099.98px) {
+  .pt-header .mod-menu { gap: .8rem; font-size: .85rem; }
+}
+
+@media (max-width: 1279.98px) {
+  .pt-header__actions .pt-btn--signup {
+    grid-column: 1 / -1;
+    padding: .3rem .75rem;
+    font-size: .85rem;
+    border-color: transparent !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
 @media (max-width: 359.98px) {
   .pt-header__actions { grid-template-columns: 1fr; }
 }
